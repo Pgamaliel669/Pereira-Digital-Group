@@ -1,89 +1,75 @@
-/* PEREIRA DIGITAL — app.js
-   Menú móvil, año automático y formulario de demostración.
-   Sin dependencias. */
-(function () {
-  "use strict";
+// =====================================
+// PEREIRA DIGITAL
+// Archivo: app.js
+// =====================================
 
-  /* ---------- Menú móvil ---------- */
-  var menuButton = document.getElementById("menuButton");
-  var navLinks = document.getElementById("navLinks");
+// MENÚ MÓVIL
 
-  function setMenu(open) {
-    if (!menuButton || !navLinks) return;
-    navLinks.classList.toggle("open", open);
-    menuButton.setAttribute("aria-expanded", open ? "true" : "false");
-    menuButton.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
-    menuButton.textContent = open ? "✕" : "☰";
+const menuButton = document.getElementById("menuButton");
+const navLinks = document.getElementById("navLinks");
+
+menuButton.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("active");
+
+  menuButton.setAttribute("aria-expanded", isOpen);
+  menuButton.textContent = isOpen ? "✕" : "☰";
+});
+
+// CERRAR MENÚ AL SELECCIONAR UNA SECCIÓN
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.textContent = "☰";
+  });
+});
+
+// AÑO AUTOMÁTICO
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+// FORMULARIO DE CONTACTO
+
+const contactForm = document.getElementById("contactForm");
+
+contactForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const service = document.getElementById("service").value;
+  const message = document.getElementById("message").value.trim();
+  const privacy = document.getElementById("privacy").checked;
+
+  if (!name || !email || !service || !message || !privacy) {
+    alert("Comprueba todos los campos del formulario.");
+    return;
   }
 
-  function isMenuOpen() {
-    return !!(navLinks && navLinks.classList.contains("open"));
+  // CORREO PENDIENTE DE CONFIGURAR
+  const destination = "TU_CORREO@EJEMPLO.COM";
+
+  if (destination === "TU_CORREO@EJEMPLO.COM") {
+    alert(
+      "Formulario de demostración. " +
+      "El sistema de recepción de solicitudes todavía no está configurado."
+    );
+    return;
   }
 
-  if (menuButton && navLinks) {
-    menuButton.addEventListener("click", function () {
-      setMenu(!isMenuOpen());
-    });
+  const subject = encodeURIComponent(
+    "Nueva solicitud - PEREIRA DIGITAL"
+  );
 
-    // Cerrar al pulsar cualquier enlace del menú.
-    navLinks.addEventListener("click", function (event) {
-      if (event.target.closest("a")) setMenu(false);
-    });
+  const body = encodeURIComponent(
+    `Nombre: ${name}\n` +
+    `Correo: ${email}\n` +
+    `Servicio: ${service}\n` +
+    `Mensaje: ${message}`
+  );
 
-    // Cerrar con Escape y al volver a un ancho de escritorio.
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && isMenuOpen()) {
-        setMenu(false);
-        menuButton.focus();
-      }
-    });
-
-    window.addEventListener("resize", function () {
-      if (window.innerWidth > 760 && isMenuOpen()) setMenu(false);
-    });
-  }
-
-  /* ---------- Año automático en el footer ---------- */
-  var year = document.getElementById("year");
-  if (year) year.textContent = String(new Date().getFullYear());
-
-  /* ---------- Formulario de contacto (demostración) ----------
-     Todavía no hay correo ni servidor configurado: se valida en el
-     navegador y se avisa de que es una demostración. No se envía ni
-     se guarda ningún dato. */
-  var form = document.getElementById("contactForm");
-
-  if (form) {
-    var message = document.createElement("p");
-    message.className = "form-message";
-    message.setAttribute("role", "status");
-    message.setAttribute("aria-live", "polite");
-    form.appendChild(message);
-
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-
-      // Validación nativa (required, type=email, maxlength, checkbox).
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
-
-      var name = document.getElementById("name").value.trim();
-      var firstName = name ? name.split(/\s+/)[0] : "";
-
-      message.textContent =
-        "Gracias" + (firstName ? ", " + firstName : "") +
-        ". Esto es un formulario de demostración: tu solicitud todavía no se ha enviado. " +
-        "El envío real se activará cuando estén configurados el correo y la política de privacidad.";
-      message.classList.add("visible");
-
-      form.reset();
-    });
-
-    // Si la persona vuelve a escribir, ocultar el aviso anterior.
-    form.addEventListener("input", function () {
-      message.classList.remove("visible");
-    });
-  }
-})();
+  window.location.href =
+    `mailto:${destination}?subject=${subject}&body=${body}`;
+});
