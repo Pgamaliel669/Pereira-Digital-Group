@@ -135,3 +135,18 @@ if (contactForm) {
     window.location.href = mailto;
   });
 }
+
+// PEREIRA DIGITAL 2.0 — tilt 3D hero (solo ratón, sin movimiento reducido)
+(function(){
+  const art=document.querySelector("[data-tilt]");
+  if(!art) return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if(!window.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  const hero=art.closest(".hero");
+  hero.addEventListener("pointermove",e=>{
+    const r=hero.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    art.style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg)`;
+  });
+  hero.addEventListener("pointerleave",()=>{art.style.transform="";});
+})();
