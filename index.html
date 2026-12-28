@@ -1,425 +1,280 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <meta name="description" content="PEREIRA DIGITAL: diseño web, desarrollo digital y soluciones tecnológicas para pequeñas empresas en Madrid.">
+  <meta name="theme-color" content="#08090c">
+  <meta name="description" content="PEREIRA DIGITAL: diseño web, tiendas online, marketing digital, SEO e inteligencia artificial para negocios. Tecnología que impulsa negocios.">
   <title>PEREIRA DIGITAL | Tecnología que impulsa negocios</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
 </head>
-
 <body>
+  <div class="page-noise"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
 
-<header class="header">
-  <nav class="container navbar">
-    <a href="#inicio" class="brand">
-      <span class="brand-symbol">P</span>
-      <span>PEREIRA<span class="brand-light"> DIGITAL</span></span>
+  <header class="header" id="top">
+    <a class="brand" href="#inicio" aria-label="PEREIRA DIGITAL, inicio">
+      <span class="brand-mark">P<span>.</span></span>
+      <span class="brand-name">PEREIRA <b>DIGITAL</b></span>
     </a>
 
-    <button class="menu-button" id="menuButton"
-      aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span>
+    </button>
 
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#inicio">Inicio</a></li>
-      <li><a href="#servicios">Servicios</a></li>
-      <li><a href="#sectores">Sectores</a></li>
-      <li><a href="#proyectos">Portfolio</a></li>
-      <li><a href="#nosotros">Nosotros</a></li>
-      <li><a href="#contacto" class="nav-cta">Hablemos ↗</a></li>
-    </ul>
-  </nav>
-</header>
+    <nav class="nav" id="mainNav">
+      <a href="#servicios">Servicios</a>
+      <a href="#sectores">Soluciones</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a class="nav-cta" href="#contacto">Hablemos <span>↗</span></a>
+    </nav>
+  </header>
 
-<main>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-grid"></div>
+      <div class="hero-glow hero-glow-one"></div>
+      <div class="hero-glow hero-glow-two"></div>
 
-  <!-- HERO -->
-
-  <section class="hero" id="inicio">
-    <div class="hero-grid"></div>
-
-    <div class="container hero-layout">
       <div class="hero-content reveal">
-        <span class="eyebrow">
-          <span class="status-dot"></span>
-          AGENCIA DIGITAL · MADRID
-        </span>
-
-        <h1>
-          Tu negocio.<br>
-          Nuestra tecnología.<br>
-          <span>El siguiente nivel.</span>
-        </h1>
-
-        <p class="hero-description">
-          Diseñamos experiencias digitales y desarrollamos
-          soluciones tecnológicas para empresas que quieren
-          crecer, diferenciarse y avanzar.
-        </p>
+        <div class="eyebrow"><span class="status-dot"></span> AGENCIA DIGITAL · MADRID</div>
+        <h1>Tu negocio.<br>Su próxima <span class="gradient-text">evolución.</span></h1>
+        <p class="hero-copy">Creamos experiencias digitales que conectan marcas con personas y convierten ideas en nuevas oportunidades.</p>
 
         <div class="hero-actions">
-          <a href="#contacto" class="button button-primary">
-            Empezar un proyecto <span>↗</span>
-          </a>
-          <a href="#servicios" class="button button-secondary">
-            Explorar servicios
-          </a>
+          <a class="button button-primary" href="#contacto">Impulsa tu negocio <span>↗</span></a>
+          <a class="button button-ghost" href="#servicios">Descubrir servicios <span>↓</span></a>
         </div>
 
-        <div class="hero-proof">
-          <span>DISEÑO</span>
-          <span>DESARROLLO</span>
-          <span>INNOVACIÓN</span>
+        <div class="hero-note">
+          <span class="note-line"></span>
+          <span>DISEÑO · TECNOLOGÍA · CRECIMIENTO</span>
         </div>
       </div>
 
-      <div class="hero-visual reveal">
-        <div class="visual-glow"></div>
-
-        <div class="visual-card">
-          <div class="visual-top">
-            <span>PEREIRA DIGITAL</span>
-            <span class="visual-dot">●</span>
-          </div>
-
-          <div class="visual-monogram">P</div>
-
-          <div class="visual-bottom">
-            <span>TECNOLOGÍA</span>
-            <span>01 / 2026</span>
-          </div>
+      <div class="hero-art reveal" aria-label="Visual tecnológico de la marca">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+        <div class="art-cross cross-one"></div>
+        <div class="art-cross cross-two"></div>
+        <div class="core">
+          <div class="core-inner">P<span>.</span></div>
         </div>
-
-        <div class="floating-tag tag-one">
-          <span>✦</span> DIGITAL EXPERIENCE
+        <div class="floating-card card-top">
+          <span class="mini-icon">✳</span>
+          <span>IDEAS QUE<br><b>EVOLUCIONAN</b></span>
         </div>
-
-        <div class="floating-tag tag-two">
-          <span>↗</span> INNOVACIÓN
+        <div class="floating-card card-bottom">
+          <span class="mini-dot"></span>
+          <span>CREATIVIDAD + TECNOLOGÍA</span>
         </div>
+        <div class="art-caption">PD / 001 — DIGITAL FUTURE</div>
       </div>
-    </div>
 
-    <div class="hero-scroll">
-      <span></span> DESCUBRE MÁS
-    </div>
-  </section>
-
-  <!-- INTRODUCCIÓN -->
-
-  <section class="intro section">
-    <div class="container intro-grid">
-      <p class="section-label">01 / NUESTRA FILOSOFÍA</p>
-      <div>
-        <h2>
-          La tecnología no debería ser complicada.
-          <span>Debería hacer crecer tu negocio.</span>
-        </h2>
-        <p class="muted">
-          Acercamos herramientas digitales profesionales
-          a autónomos, comercios y pequeñas empresas.
-          Creamos soluciones prácticas, modernas y adaptadas
-          a cada necesidad.
-        </p>
+      <div class="hero-bottom">
+        <span>01 / 06</span>
+        <span>DESLIZA PARA DESCUBRIR</span>
+        <span class="scroll-arrow">↓</span>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- SERVICIOS -->
+    <section class="ticker" aria-label="Servicios">
+      <div class="ticker-track">
+        <span>DISEÑO WEB</span><i>✳</i><span>MARKETING DIGITAL</span><i>✳</i><span>INTELIGENCIA ARTIFICIAL</span><i>✳</i><span>ECOMMERCE</span><i>✳</i><span>AUTOMATIZACIÓN</span><i>✳</i>
+        <span>DISEÑO WEB</span><i>✳</i><span>MARKETING DIGITAL</span><i>✳</i><span>INTELIGENCIA ARTIFICIAL</span><i>✳</i><span>ECOMMERCE</span><i>✳</i><span>AUTOMATIZACIÓN</span><i>✳</i>
+      </div>
+    </section>
 
-  <section class="section services" id="servicios">
-    <div class="container">
+    <section class="section services-section" id="servicios">
       <div class="section-heading reveal">
         <div>
-          <p class="section-label">02 / QUÉ HACEMOS</p>
-          <h2 class="section-title">
-            Soluciones para<br><span>avanzar.</span>
-          </h2>
+          <span class="section-kicker">01 — LO QUE HACEMOS</span>
+          <h2>Herramientas para<br><span class="muted-text">ir más lejos.</span></h2>
         </div>
-        <p class="muted heading-description">
-          Tecnología, diseño y estrategia reunidos
-          en un mismo lugar.
-        </p>
+        <p>Soluciones digitales diseñadas para mejorar la presencia, el funcionamiento y las oportunidades de tu negocio.</p>
       </div>
 
       <div class="services-grid">
-
-        <article class="service-card reveal">
-          <span class="card-number">01</span>
-          <div class="service-icon">◈</div>
-          <h3>Diseño web</h3>
-          <p>Webs profesionales, atractivas, rápidas y adaptadas a cualquier dispositivo.</p>
-          <a href="#contacto">Descubrir servicio ↗</a>
+        <article class="service-card service-featured reveal">
+          <div class="service-top"><span>01 / WEB</span><span class="service-icon">↗</span></div>
+          <div class="service-visual visual-web"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="browser-content"><b>YOUR<br> NEXT<br> LEVEL.</b><span></span></div></div></div>
+          <h3>Diseño y desarrollo web</h3>
+          <p>Páginas web modernas, rápidas y adaptadas a móviles para presentar tu negocio con una imagen profesional.</p>
+          <a href="#contacto" class="text-link">Crear mi web <span>↗</span></a>
         </article>
 
         <article class="service-card reveal">
-          <span class="card-number">02</span>
-          <div class="service-icon">⌘</div>
-          <h3>Desarrollo digital</h3>
-          <p>Herramientas, catálogos, formularios y soluciones digitales a medida.</p>
-          <a href="#contacto">Descubrir servicio ↗</a>
-        </article>
-
-        <article class="service-card reveal">
-          <span class="card-number">03</span>
-          <div class="service-icon">▣</div>
+          <div class="service-top"><span>02 / COMERCIO</span><span class="service-icon">↗</span></div>
+          <div class="service-visual visual-shop"><div class="shop-bag">P<span>.</span></div><div class="shop-orbit"></div></div>
           <h3>Tiendas online</h3>
-          <p>Plataformas de comercio electrónico para presentar y vender productos.</p>
-          <a href="#contacto">Descubrir servicio ↗</a>
+          <p>Experiencias de compra digitales para mostrar productos y vender por Internet.</p>
+          <a href="#contacto" class="text-link">Crear mi tienda <span>↗</span></a>
         </article>
 
         <article class="service-card reveal">
-          <span class="card-number">04</span>
-          <div class="service-icon">↗</div>
-          <h3>Marketing digital</h3>
-          <p>Presencia digital, optimización de contenidos y posicionamiento.</p>
-          <a href="#contacto">Descubrir servicio ↗</a>
+          <div class="service-top"><span>03 / VISIBILIDAD</span><span class="service-icon">↗</span></div>
+          <div class="service-visual visual-marketing"><div class="chart-bars"><i></i><i></i><i></i><i></i><i></i></div><span class="chart-line"></span></div>
+          <h3>Marketing digital y SEO</h3>
+          <p>Estrategias para mejorar tu visibilidad online y conectar con potenciales clientes.</p>
+          <a href="#contacto" class="text-link">Dar visibilidad <span>↗</span></a>
         </article>
 
         <article class="service-card reveal">
-          <span class="card-number">05</span>
-          <div class="service-icon">✧</div>
+          <div class="service-top"><span>04 / INTELIGENCIA</span><span class="service-icon">↗</span></div>
+          <div class="service-visual visual-ai"><div class="ai-orb">AI</div><div class="ai-ring"></div></div>
           <h3>Inteligencia artificial</h3>
-          <p>Automatizaciones e integraciones inteligentes para empresas.</p>
-          <a href="#contacto">Descubrir servicio ↗</a>
+          <p>Soluciones con IA para explorar nuevas formas de trabajar y atender a tus clientes.</p>
+          <a href="#contacto" class="text-link">Explorar IA <span>↗</span></a>
         </article>
 
         <article class="service-card reveal">
-          <span class="card-number">06</span>
-          <div class="service-icon">⚙</div>
-          <h3>Mantenimiento web</h3>
-          <p>Actualizaciones, mejoras, supervisión y asistencia técnica.</p>
-          <a href="#contacto">Descubrir servicio ↗</a>
+          <div class="service-top"><span>05 / SISTEMAS</span><span class="service-icon">↗</span></div>
+          <div class="service-visual visual-auto"><div class="auto-node">01</div><div class="auto-connector"></div><div class="auto-node">02</div><div class="auto-connector"></div><div class="auto-node">03</div></div>
+          <h3>Automatización</h3>
+          <p>Conecta tareas y herramientas para simplificar procesos repetitivos de tu negocio.</p>
+          <a href="#contacto" class="text-link">Optimizar procesos <span>↗</span></a>
         </article>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTORES -->
-
-  <section class="section sectors" id="sectores">
-    <div class="container">
-      <p class="section-label">03 / A QUIÉN AYUDAMOS</p>
-      <h2 class="section-title">
-        Diferentes negocios.<br><span>Una visión digital.</span>
-      </h2>
-
-      <div class="sectors-grid">
-        <article class="sector-card"><span>01</span><h3>Hostelería</h3><p>Restaurantes, bares y cafeterías.</p></article>
-        <article class="sector-card"><span>02</span><h3>Construcción</h3><p>Reformas, instaladores y profesionales.</p></article>
-        <article class="sector-card"><span>03</span><h3>Belleza</h3><p>Peluquerías y centros de estética.</p></article>
-        <article class="sector-card"><span>04</span><h3>Comercios</h3><p>Tiendas físicas y digitales.</p></article>
-        <article class="sector-card"><span>05</span><h3>Profesionales</h3><p>Autónomos, consultores y asesores.</p></article>
-        <article class="sector-card"><span>06</span><h3>Pequeñas empresas</h3><p>Negocios que quieren evolucionar.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROCESO -->
-
-  <section class="section process">
-    <div class="container">
-      <p class="section-label">04 / CÓMO TRABAJAMOS</p>
-      <h2 class="section-title">De la idea al <span>resultado.</span></h2>
-
-      <div class="process-grid">
-        <article class="process-item">
-          <span>01</span><h3>Analizamos</h3>
-          <p>Escuchamos tus necesidades y objetivos.</p>
-        </article>
-        <article class="process-item">
-          <span>02</span><h3>Diseñamos</h3>
-          <p>Preparamos una propuesta adaptada a tu negocio.</p>
-        </article>
-        <article class="process-item">
-          <span>03</span><h3>Desarrollamos</h3>
-          <p>Construimos, revisamos y probamos la solución.</p>
-        </article>
-        <article class="process-item">
-          <span>04</span><h3>Entregamos</h3>
-          <p>Publicamos el proyecto y ofrecemos soporte contratado.</p>
+        <article class="service-card reveal">
+          <div class="service-top"><span>06 / CONTINUIDAD</span><span class="service-icon">↗</span></div>
+          <div class="service-visual visual-support"><div class="support-shield">✓</div><span class="support-spark">✳</span></div>
+          <h3>Mantenimiento digital</h3>
+          <p>Actualizaciones, mejoras y acompañamiento para mantener tu presencia digital al día.</p>
+          <a href="#contacto" class="text-link">Cuidar mi web <span>↗</span></a>
         </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PORTFOLIO -->
-
-  <section class="section portfolio" id="proyectos">
-    <div class="container">
-      <p class="section-label">05 / PORTFOLIO</p>
-      <h2 class="section-title">Diseñamos nuevas <span>posibilidades.</span></h2>
-      <p class="muted section-description">
-        Estos son conceptos de demostración que muestran
-        el tipo de experiencias digitales que podemos desarrollar.
-      </p>
-
-      <div class="portfolio-grid">
-        <article class="project project-restaurant reveal">
-          <span class="project-tag">DEMO · HOSTELERÍA</span>
-          <div><h3>Restaurant Experience</h3><p>Web, menú digital y contacto.</p></div>
-          <span class="project-footer">CONCEPTO 01 ↗</span>
-        </article>
-
-        <article class="project project-build reveal">
-          <span class="project-tag">DEMO · CONSTRUCCIÓN</span>
-          <div><h3>Build & Reform</h3><p>Servicios, proyectos y presupuestos.</p></div>
-          <span class="project-footer">CONCEPTO 02 ↗</span>
-        </article>
-
-        <article class="project project-shop reveal">
-          <span class="project-tag">DEMO · COMERCIO</span>
-          <div><h3>Modern Store</h3><p>Catálogo y comercio electrónico.</p></div>
-          <span class="project-footer">CONCEPTO 03 ↗</span>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- NOSOTROS -->
-
-  <section class="section about" id="nosotros">
-    <div class="container about-grid">
-      <div class="about-symbol reveal">
-        <div class="big-p">P</div>
-        <span>PEREIRA DIGITAL</span>
-        <small>TECNOLOGÍA QUE IMPULSA NEGOCIOS.</small>
-      </div>
-
-      <div class="about-content reveal">
-        <p class="section-label">06 / QUIÉNES SOMOS</p>
-        <h2 class="section-title">Innovación con <span>visión.</span></h2>
-        <p class="muted">
-          PEREIRA DIGITAL nace con una misión:
-          acercar la tecnología a los negocios que
-          necesitan crecer.
-        </p>
-        <p class="muted">
-          Creemos en la calidad, la transparencia,
-          la creatividad y la evolución constante.
-          Queremos convertirnos en un socio tecnológico
-          para nuestros clientes.
-        </p>
-        <a href="#contacto" class="button button-primary">Conocer nuestros servicios ↗</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACTO -->
-
-  <section class="section contact" id="contacto">
-    <div class="container">
-      <p class="section-label">07 / HABLEMOS</p>
-      <h2 class="section-title">Tu próximo proyecto<br><span>empieza aquí.</span></h2>
-
-      <div class="contact-grid">
-        <div class="contact-information">
-          <p class="muted">
-            Cuéntanos qué necesitas y estudiaremos
-            una solución adaptada a tu negocio.
-          </p>
-
-          <a class="contact-link" href="tel:+34642519214">
-            <span>☎</span>
-            <div><small>LLÁMANOS</small><strong>642 51 92 14</strong></div>
-          </a>
-
-          <a class="contact-link" href="mailto:pgamaliel669@gmail.com">
-            <span>✉</span>
-            <div><small>ESCRÍBENOS</small><strong>pgamaliel669@gmail.com</strong></div>
-          </a>
-
-          <a class="contact-link" href="https://wa.me/34642519214" target="_blank" rel="noopener noreferrer">
-            <span>◉</span>
-            <div><small>WHATSAPP</small><strong>Enviar mensaje directo</strong></div>
-          </a>
-
-          <p class="contact-location">MADRID · ESPAÑA</p>
+    <section class="sector-section" id="sectores">
+      <div class="section sector-inner">
+        <div class="section-heading reveal">
+          <div>
+            <span class="section-kicker">02 — PARA QUIÉN TRABAJAMOS</span>
+            <h2>Tu sector.<br><span class="muted-text">Nuestra tecnología.</span></h2>
+          </div>
+          <p>Cada negocio tiene retos diferentes. Diseñamos soluciones adaptadas a sus necesidades y objetivos.</p>
         </div>
 
-        <form class="contact-form" id="contactForm">
-          <label for="name">Nombre</label>
-          <input id="name" name="name" type="text" placeholder="Tu nombre" maxlength="100" required>
+        <div class="sector-grid">
+          <article class="sector-card sector-one reveal"><span>01 / HOSTELERÍA</span><div class="sector-symbol">⌘</div><h3>Restaurantes<br>y cafeterías</h3><p>Menús digitales, reservas y presencia online.</p><a href="#contacto">Explorar solución ↗</a></article>
+          <article class="sector-card sector-two reveal"><span>02 / CONSTRUCCIÓN</span><div class="sector-symbol">⌂</div><h3>Reformas<br>y construcción</h3><p>Webs de empresa, portfolio y captación de contactos.</p><a href="#contacto">Explorar solución ↗</a></article>
+          <article class="sector-card sector-three reveal"><span>03 / COMERCIO</span><div class="sector-symbol">◇</div><h3>Tiendas<br>y comercios</h3><p>Catálogos, tiendas online y comunicación digital.</p><a href="#contacto">Explorar solución ↗</a></article>
+          <article class="sector-card sector-four reveal"><span>04 / PROFESIONALES</span><div class="sector-symbol">◎</div><h3>Autónomos<br>y profesionales</h3><p>Marca, web y herramientas para crecer.</p><a href="#contacto">Explorar solución ↗</a></article>
+        </div>
+      </div>
+    </section>
 
-          <label for="email">Correo electrónico</label>
-          <input id="email" name="email" type="email" placeholder="tu@email.com" maxlength="150" required>
+    <section class="section projects-section" id="proyectos">
+      <div class="section-heading reveal">
+        <div>
+          <span class="section-kicker">03 — CONCEPTOS CREATIVOS</span>
+          <h2>Ideas que toman<br><span class="muted-text">forma digital.</span></h2>
+        </div>
+        <p>Una muestra de posibles soluciones visuales para distintos tipos de negocio.</p>
+      </div>
 
-          <label for="service">Servicio que necesitas</label>
+      <div class="projects-grid">
+        <article class="project-card reveal">
+          <div class="project-image project-restaurant"><div class="mock-restaurant"><span>CASA / 01</span><b>BUEN<br>PROVECHO.</b><small>COCINA · EXPERIENCIA · SABOR</small></div></div>
+          <div class="project-meta"><div><span>CONCEPTO DEMOSTRATIVO</span><h3>Hostelería digital</h3></div><span class="project-number">01</span></div>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-image project-build"><div class="mock-build"><span>STUDIO / 02</span><b>CREAMOS<br>ESPACIOS.</b><small>REFORMAS · DISEÑO · OBRA</small></div></div>
+          <div class="project-meta"><div><span>CONCEPTO DEMOSTRATIVO</span><h3>Construcción y reformas</h3></div><span class="project-number">02</span></div>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-image project-store"><div class="mock-store"><span>OBJECTS / 03</span><b>LESS.<br>BUT BETTER.</b><small>DISEÑO · PRODUCTO · ESTILO</small></div></div>
+          <div class="project-meta"><div><span>CONCEPTO DEMOSTRATIVO</span><h3>Comercio electrónico</h3></div><span class="project-number">03</span></div>
+        </article>
+      </div>
+      <p class="demo-note">Los proyectos mostrados son conceptos visuales de demostración, no trabajos realizados para clientes.</p>
+    </section>
+
+    <section class="process-section">
+      <div class="section process-inner">
+        <div class="section-heading reveal">
+          <div>
+            <span class="section-kicker">04 — CÓMO TRABAJAMOS</span>
+            <h2>De la idea<br><span class="muted-text">a la realidad.</span></h2>
+          </div>
+          <p>Un proceso claro, cercano y organizado para convertir tus objetivos en soluciones digitales.</p>
+        </div>
+        <div class="process-list">
+          <article class="process-step reveal"><span>01</span><div><h3>Escuchamos</h3><p>Conocemos tu negocio, tus necesidades y lo que quieres conseguir.</p></div><b>↗</b></article>
+          <article class="process-step reveal"><span>02</span><div><h3>Diseñamos</h3><p>Preparamos una propuesta adaptada a tu identidad y tus objetivos.</p></div><b>↗</b></article>
+          <article class="process-step reveal"><span>03</span><div><h3>Desarrollamos</h3><p>Construimos la solución y revisamos cada detalle contigo.</p></div><b>↗</b></article>
+          <article class="process-step reveal"><span>04</span><div><h3>Lanzamos y mejoramos</h3><p>Publicamos el proyecto y definimos los siguientes pasos de evolución.</p></div><b>↗</b></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="nosotros">
+      <div class="section about-inner">
+        <div class="about-visual reveal"><div class="about-mark">P<span>.</span></div><div class="about-ring"></div><span class="about-code">PEREIRA DIGITAL / EST. 2026</span></div>
+        <div class="about-copy reveal">
+          <span class="section-kicker">05 — NUESTRA VISIÓN</span>
+          <h2>La tecnología no es el futuro.<br><span class="gradient-text">Es tu siguiente paso.</span></h2>
+          <p>PEREIRA DIGITAL nace con una idea: acercar soluciones digitales profesionales a negocios que quieren avanzar.</p>
+          <p>Unimos creatividad, diseño y tecnología para construir experiencias útiles, claras y preparadas para evolucionar.</p>
+          <a class="button button-primary" href="#contacto">Conoce lo que podemos hacer <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contacto">
+      <div class="contact-glow"></div>
+      <div class="section contact-inner">
+        <div class="contact-heading reveal">
+          <span class="section-kicker">06 — EMPECEMOS</span>
+          <h2>Tu próxima idea<br>puede empezar <span class="gradient-text">aquí.</span></h2>
+          <p>Cuéntanos qué necesitas. Hablemos de tu proyecto y encontremos el siguiente paso.</p>
+          <div class="contact-direct">
+            <a href="https://wa.me/34642519214" target="_blank" rel="noopener">WhatsApp <span>↗</span></a>
+            <a href="mailto:pgamaliel669@gmail.com">Correo electrónico <span>↗</span></a>
+            <a href="tel:+34642519214">+34 642 51 92 14 <span>↗</span></a>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm">
+          <label for="name">Tu nombre</label>
+          <input id="name" name="name" type="text" placeholder="¿Cómo te llamas?" required maxlength="80">
+          <label for="email">Tu correo electrónico</label>
+          <input id="email" name="email" type="email" placeholder="nombre@empresa.com" required maxlength="120">
+          <label for="service">¿Qué necesitas?</label>
           <select id="service" name="service" required>
             <option value="">Selecciona un servicio</option>
-            <option>Diseño web</option>
-            <option>Tienda online</option>
-            <option>Desarrollo digital</option>
-            <option>Marketing digital</option>
-            <option>Inteligencia artificial</option>
-            <option>Mantenimiento web</option>
-            <option>Otro</option>
+            <option>Diseño web</option><option>Tienda online</option><option>Marketing digital y SEO</option><option>Inteligencia artificial</option><option>Automatización</option><option>Mantenimiento web</option><option>Otro proyecto</option>
           </select>
-
-          <label for="message">Cuéntanos tu proyecto</label>
-          <textarea id="message" name="message" placeholder="Describe qué necesitas..." maxlength="2000" required></textarea>
-
-          <label class="privacy-check">
-            <input type="checkbox" id="privacy" required>
-            <span>He leído la información de privacidad y acepto el uso de mis datos para gestionar esta consulta.</span>
-          </label>
-
-          <button type="submit" class="button button-primary form-button">
-            Preparar correo de contacto ↗
-          </button>
-
-          <p class="form-note">
-            El formulario abrirá tu aplicación de correo para enviar la solicitud.
-          </p>
+          <label for="message">Cuéntanos tu idea</label>
+          <textarea id="message" name="message" rows="4" placeholder="Describe brevemente tu proyecto..." required maxlength="1500"></textarea>
+          <label class="privacy-check"><input type="checkbox" required><span>He leído y acepto la <a href="mailto:pgamaliel669@gmail.com?subject=Solicitud%20de%20informaci%C3%B3n%20sobre%20privacidad">información de privacidad</a>.</span></label>
+          <button class="button button-primary form-submit" type="submit">Preparar mensaje <span>↗</span></button>
+          <p class="form-hint">Se abrirá tu aplicación de correo para enviar la solicitud.</p>
         </form>
       </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <a class="brand" href="#inicio"><span class="brand-mark">P<span>.</span></span><span class="brand-name">PEREIRA <b>DIGITAL</b></span></a>
+      <p>TECNOLOGÍA QUE IMPULSA NEGOCIOS.</p>
+      <a href="#top" class="back-top">VOLVER ARRIBA ↑</a>
     </div>
-  </section>
-
-</main>
-
-<!-- FOOTER -->
-
-<footer class="footer">
-  <div class="container footer-main">
-    <div class="footer-brand">
-      <a href="#inicio" class="brand">
-        <span class="brand-symbol">P</span>
-        <span>PEREIRA<span class="brand-light"> DIGITAL</span></span>
-      </a>
-      <p>Tecnología que impulsa negocios.</p>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> PEREIRA DIGITAL. Todos los derechos reservados.</span>
+      <span>MADRID · ESPAÑA</span>
     </div>
+  </footer>
 
-    <div class="footer-contact">
-      <a href="tel:+34642519214">642 51 92 14</a>
-      <a href="mailto:pgamaliel669@gmail.com">pgamaliel669@gmail.com</a>
-      <a href="https://wa.me/34642519214" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
-    </div>
-  </div>
+  <a class="whatsapp-float" href="https://wa.me/34642519214?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20PEREIRA%20DIGITAL." target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">✆</a>
 
-  <div class="container footer-bottom">
-    <p>© <span id="year"></span> PEREIRA DIGITAL.</p>
-    <p>MADRID · ESPAÑA</p>
-  </div>
-</footer>
-
-<!-- BOTÓN WHATSAPP FLOTANTE -->
-
-<a class="whatsapp-float"
-   href="https://wa.me/34642519214"
-   target="_blank"
-   rel="noopener noreferrer"
-   aria-label="Contactar con PEREIRA DIGITAL por WhatsApp">
-  <span>◉</span>
-</a>
-
+  <script src="app.js"></script>
 </body>
 </html>
