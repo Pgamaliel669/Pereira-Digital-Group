@@ -1,126 +1,112 @@
-/* =====================================
-   PEREIRA DIGITAL
-   WEB CORPORATIVA V2.0
-   ===================================== */
 
-// DATOS OFICIALES DE CONTACTO
+"use strict";
 
-const COMPANY = {
-  name: "PEREIRA DIGITAL",
-  phone: "+34642519214",
-  email: "pgamaliel669@gmail.com",
-  whatsapp: "https://wa.me/34642519214"
-};
+// Menú móvil
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
 
-// MENÚ MÓVIL
+function closeMenu() {
+  if (!menuToggle || !mainNav) return;
+  menuToggle.classList.remove("active");
+  mainNav.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded", "false");
+  document.body.classList.remove("menu-open");
+}
 
-const menuButton = document.getElementById("menuButton");
-const navLinks = document.getElementById("navLinks");
-
-menuButton.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("active");
-
-  menuButton.setAttribute("aria-expanded", isOpen);
-  menuButton.setAttribute(
-    "aria-label",
-    isOpen ? "Cerrar menú" : "Abrir menú"
-  );
-
-  menuButton.textContent = isOpen ? "✕" : "☰";
-});
-
-// CERRAR MENÚ AL NAVEGAR
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("active");
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.textContent = "☰";
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("open");
+    menuToggle.classList.toggle("active", isOpen);
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    document.body.classList.toggle("menu-open", isOpen);
   });
-});
 
-// AÑO AUTOMÁTICO
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-// ANIMACIONES DE ENTRADA
-
-const revealElements = document.querySelectorAll(".reveal");
-
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
-
-  revealElements.forEach(element => {
-    observer.observe(element);
+  mainNav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", closeMenu);
   });
-} else {
-  revealElements.forEach(element => {
-    element.classList.add("visible");
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMenu();
   });
 }
 
-// FORMULARIO DE CONTACTO
+// Año automático
+const yearElement = document.getElementById("year");
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
 
+// Animaciones de entrada al desplazarse
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: "0px 0px -35px 0px"
+  });
+
+  revealElements.forEach(element => revealObserver.observe(element));
+} else {
+  revealElements.forEach(element => element.classList.add("visible"));
+}
+
+// Barra de progreso de lectura
+const progressBar = document.getElementById("scrollProgress");
+
+function updateScrollProgress() {
+  if (!progressBar) return;
+
+  const scrollableHeight =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const progress = scrollableHeight > 0
+    ? (window.scrollY / scrollableHeight) * 100
+    : 0;
+
+  progressBar.style.width = `${Math.min(progress, 100)}%`;
+}
+
+window.addEventListener("scroll", updateScrollProgress, { passive: true });
+updateScrollProgress();
+
+// Formulario: prepara un correo para que el usuario lo envíe
 const contactForm = document.getElementById("contactForm");
 
-contactForm.addEventListener("submit", event => {
-  event.preventDefault();
+if (contactForm) {
+  contactForm.addEventListener("submit", event => {
+    event.preventDefault();
 
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const service = document.getElementById("service").value;
-  const message = document.getElementById("message").value.trim();
-  const privacy = document.getElementById("privacy").checked;
+    if (!contactForm.reportValidity()) return;
 
-  if (!name || !email || !service || !message) {
-    alert("Completa todos los campos.");
-    return;
-  }
+    const formData = new FormData(contactForm);
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const service = String(formData.get("service") || "").trim();
+    const message = String(formData.get("message") || "").trim();
 
-  if (!privacy) {
-    alert("Debes aceptar la información de privacidad.");
-    return;
-  }
+    const subject = encodeURIComponent(
+      `Nueva consulta web de ${name}`
+    );
 
-  if (name.length > 100 || email.length > 150 || message.length > 2000) {
-    alert("Comprueba la longitud de los campos.");
-    return;
-  }
+    const body = encodeURIComponent(
+      `Hola PEREIRA DIGITAL:\n\n` +
+      `Nombre: ${name}\n` +
+      `Correo: ${email}\n` +
+      `Servicio: ${service}\n\n` +
+      `Proyecto:\n${message}\n\n` +
+      `Enviado desde la web de PEREIRA DIGITAL.`
+    );
 
-  const subject = encodeURIComponent(
-    "Nueva solicitud comercial - PEREIRA DIGITAL"
-  );
+    const mailto =
+      `mailto:pgamaliel669@gmail.com?subject=${subject}&body=${body}`;
 
-  const body = encodeURIComponent(
-    "NUEVA SOLICITUD COMERCIAL\n\n" +
-    "Empresa: " + COMPANY.name + "\n" +
-    "Nombre: " + name + "\n" +
-    "Correo del cliente: " + email + "\n" +
-    "Servicio solicitado: " + service + "\n\n" +
-    "Descripción:\n" + message
-  );
-
-  const mailto =
-    "mailto:" + COMPANY.email +
-    "?subject=" + subject +
-    "&body=" + body;
-
-  window.location.href = mailto;
-});
-
-// CONTROL DE ENLACES EXTERNOS
-
-document.querySelectorAll('a[target="_blank"]').forEach(link => {
-  link.setAttribute("rel", "noopener noreferrer");
-});
+    window.location.href = mailto;
+  });
+}
