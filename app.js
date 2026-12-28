@@ -1,4 +1,3 @@
-
 "use strict";
 
 // Menú móvil
@@ -10,6 +9,7 @@ function closeMenu() {
   menuToggle.classList.remove("active");
   mainNav.classList.remove("open");
   menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Abrir menú");
   document.body.classList.remove("menu-open");
 }
 
@@ -18,6 +18,7 @@ if (menuToggle && mainNav) {
     const isOpen = mainNav.classList.toggle("open");
     menuToggle.classList.toggle("active", isOpen);
     menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
     document.body.classList.toggle("menu-open", isOpen);
   });
 
@@ -26,8 +27,19 @@ if (menuToggle && mainNav) {
   });
 
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeMenu();
+    if (event.key === "Escape" && mainNav.classList.contains("open")) {
+      closeMenu();
+      menuToggle.focus();
+    }
   });
+  document.addEventListener("click", event => {
+    if (mainNav.classList.contains("open") &&
+        !mainNav.contains(event.target) &&
+        !menuToggle.contains(event.target)) closeMenu();
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 700) closeMenu();
+  }, { passive: true });
 }
 
 // Año automático
@@ -73,8 +85,21 @@ function updateScrollProgress() {
   progressBar.style.width = `${Math.min(progress, 100)}%`;
 }
 
-window.addEventListener("scroll", updateScrollProgress, { passive: true });
+
+let scrollTicking = false;
+function onScroll() {
+  if (scrollTicking) return;
+  scrollTicking = true;
+  requestAnimationFrame(() => {
+    updateScrollProgress();
+    const header = document.querySelector(".header");
+    if (header) header.classList.toggle("scrolled", window.scrollY > 24);
+    scrollTicking = false;
+  });
+}
+window.addEventListener("scroll", onScroll, { passive: true });
 updateScrollProgress();
+onScroll();
 
 // Formulario: prepara un correo para que el usuario lo envíe
 const contactForm = document.getElementById("contactForm");

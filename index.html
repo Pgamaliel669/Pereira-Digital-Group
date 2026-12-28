@@ -1,18 +1,30 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#08090c">
   <meta name="description" content="PEREIRA DIGITAL: diseño web, tiendas online, marketing digital, SEO e inteligencia artificial para negocios. Tecnología que impulsa negocios.">
   <title>PEREIRA DIGITAL | Tecnología que impulsa negocios</title>
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pgamaliel669.github.io/Pereira-Digital-Group/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="PEREIRA DIGITAL">
+  <meta property="og:title" content="PEREIRA DIGITAL | Tecnología que impulsa negocios">
+  <meta property="og:description" content="Diseño web, tiendas online, marketing digital, SEO, inteligencia artificial y automatización para empresas en Madrid.">
+  <meta property="og:url" content="https://pgamaliel669.github.io/Pereira-Digital-Group/">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ProfessionalService","name":"PEREIRA DIGITAL","slogan":"Tecnología que impulsa negocios","url":"https://pgamaliel669.github.io/Pereira-Digital-Group/","email":"pgamaliel669@gmail.com","telephone":"+34642519214","areaServed":"Madrid, España","sameAs":["https://wa.me/34642519214"]}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <div class="page-noise"></div>
   <div class="scroll-progress" id="scrollProgress"></div>
 
@@ -22,7 +34,7 @@
       <span class="brand-name">PEREIRA <b>DIGITAL</b></span>
     </a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
       <span></span><span></span>
     </button>
 
@@ -35,7 +47,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="contenido">
     <section class="hero" id="inicio">
       <div class="hero-grid"></div>
       <div class="hero-glow hero-glow-one"></div>
@@ -243,9 +255,9 @@
 
         <form class="contact-form reveal" id="contactForm">
           <label for="name">Tu nombre</label>
-          <input id="name" name="name" type="text" placeholder="¿Cómo te llamas?" required maxlength="80">
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="¿Cómo te llamas?" required maxlength="80">
           <label for="email">Tu correo electrónico</label>
-          <input id="email" name="email" type="email" placeholder="nombre@empresa.com" required maxlength="120">
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="nombre@empresa.com" required maxlength="120">
           <label for="service">¿Qué necesitas?</label>
           <select id="service" name="service" required>
             <option value="">Selecciona un servicio</option>
@@ -275,6 +287,6 @@
 
   <a class="whatsapp-float" href="https://wa.me/34642519214?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20PEREIRA%20DIGITAL." target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">✆</a>
 
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
